@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
@@ -28,69 +29,166 @@
       color: #111827;
       -webkit-tap-highlight-color: transparent;
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
     .clamp-2 {
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+
     .rail-sticky {
       position: sticky;
       top: 124px;
       height: calc(100vh - 124px);
       height: calc(100dvh - 124px);
     }
-    .a4-paper { box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08); }
-    .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .a4-paper {
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
     @keyframes sheetUp {
-      from { transform: translateY(28px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+      from {
+        transform: translateY(28px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
     }
+
     @keyframes toastDrop {
-      from { transform: translate(-50%, -12px); opacity: 0; }
-      to { transform: translate(-50%, 0); opacity: 1; }
+      from {
+        transform: translate(-50%, -12px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translate(-50%, 0);
+        opacity: 1;
+      }
     }
+
     @keyframes splashPop {
-      0% { transform: scale(0.72); opacity: 0; }
-      65% { transform: scale(1.06); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
+      0% {
+        transform: scale(0.72);
+        opacity: 0;
+      }
+
+      65% {
+        transform: scale(1.06);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
     }
+
     @keyframes splashRise {
-      from { transform: translateY(10px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+      from {
+        transform: translateY(10px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
     }
+
     @keyframes splashBar {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
     }
-    .animate-fade { animation: fadeIn 0.16s ease-out forwards; }
-    .animate-sheet { animation: sheetUp 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .animate-toast { animation: toastDrop 0.18s ease-out forwards; }
-    .splash-logo { animation: splashPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .splash-text { opacity: 0; animation: splashRise 0.4s ease-out 0.18s forwards; }
-    .splash-progress { transform-origin: left; animation: splashBar 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
-    #splash-screen.splash-hide { opacity: 0; pointer-events: none; transition: opacity 0.32s ease; }
+
+    .animate-fade {
+      animation: fadeIn 0.16s ease-out forwards;
+    }
+
+    .animate-sheet {
+      animation: sheetUp 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-toast {
+      animation: toastDrop 0.18s ease-out forwards;
+    }
+
+    .splash-logo {
+      animation: splashPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .splash-text {
+      opacity: 0;
+      animation: splashRise 0.4s ease-out 0.18s forwards;
+    }
+
+    .splash-progress {
+      transform-origin: left;
+      animation: splashBar 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    #splash-screen.splash-hide {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      #splash-screen { display: none; }
+      #splash-screen {
+        display: none;
+      }
     }
   </style>
 </head>
+
 <body class="min-h-screen flex flex-col bg-[#F3F5F7] text-slate-900">
 
   <!-- Opening Splash Screen -->
   <div id="splash-screen" onclick="dismissSplash()" role="presentation"
     class="fixed inset-0 z-[70] bg-gradient-to-br from-[#088E3E] via-[#077F37] to-[#055B27] flex flex-col items-center justify-center px-6 text-white select-none">
-    <div class="splash-logo w-24 h-24 rounded-3xl bg-[#088E3E] ring-4 ring-white/25 shadow-2xl overflow-hidden flex items-center justify-center">
+    <div
+      class="splash-logo w-24 h-24 rounded-3xl bg-[#088E3E] ring-4 ring-white/25 shadow-2xl overflow-hidden flex items-center justify-center">
       <img src="./logo.png" alt="Grocery List logo" class="w-full h-full object-cover"
         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
       <svg class="hidden w-full h-full" viewBox="0 0 512 512" aria-hidden="true">
-        <rect width="512" height="512" fill="#088E3E"/>
-        <path d="M392 248H254v54h68a74 74 0 1 1-70-98v-66a140 140 0 1 0 140 140v-30Z" fill="#FFFFFF"/>
-        <path d="M272 192c-16-72 46-106 114-110-4 70-52 112-114 110Z" fill="#FFFFFF" stroke="#088E3E" stroke-width="14" paint-order="stroke" stroke-linejoin="round"/>
-        <path d="M270 194c30-50 62-76 92-92" fill="none" stroke="#088E3E" stroke-width="11" stroke-linecap="round"/>
+        <rect width="512" height="512" fill="#088E3E" />
+        <path d="M392 248H254v54h68a74 74 0 1 1-70-98v-66a140 140 0 1 0 140 140v-30Z" fill="#FFFFFF" />
+        <path d="M272 192c-16-72 46-106 114-110-4 70-52 112-114 110Z" fill="#FFFFFF" stroke="#088E3E" stroke-width="14"
+          paint-order="stroke" stroke-linejoin="round" />
+        <path d="M270 194c30-50 62-76 92-92" fill="none" stroke="#088E3E" stroke-width="11" stroke-linecap="round" />
       </svg>
     </div>
     <div class="splash-text text-center mt-5 space-y-1">
@@ -119,18 +217,26 @@
         <button id="nav-back-btn" type="button" onclick="handleBackNav()"
           class="hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200/80 active:scale-95 text-slate-800 flex items-center justify-center shrink-0 transition"
           aria-label="Go Back">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5" />
+            <path d="m12 19-7-7 7-7" />
+          </svg>
         </button>
 
-        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 min-w-0 text-left focus:outline-none">
-          <span class="w-9 h-9 rounded-xl bg-[#088E3E] overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
+        <button type="button" onclick="navigateTo('home')"
+          class="flex items-center gap-2.5 min-w-0 text-left focus:outline-none">
+          <span
+            class="w-9 h-9 rounded-xl bg-[#088E3E] overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
             <img src="./logo.png" alt="Grocery List logo" class="w-full h-full object-cover"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
             <svg class="hidden w-full h-full" viewBox="0 0 512 512" aria-hidden="true">
-              <rect width="512" height="512" fill="#088E3E"/>
-              <path d="M392 248H254v54h68a74 74 0 1 1-70-98v-66a140 140 0 1 0 140 140v-30Z" fill="#FFFFFF"/>
-              <path d="M272 192c-16-72 46-106 114-110-4 70-52 112-114 110Z" fill="#FFFFFF" stroke="#088E3E" stroke-width="14" paint-order="stroke" stroke-linejoin="round"/>
-              <path d="M270 194c30-50 62-76 92-92" fill="none" stroke="#088E3E" stroke-width="11" stroke-linecap="round"/>
+              <rect width="512" height="512" fill="#088E3E" />
+              <path d="M392 248H254v54h68a74 74 0 1 1-70-98v-66a140 140 0 1 0 140 140v-30Z" fill="#FFFFFF" />
+              <path d="M272 192c-16-72 46-106 114-110-4 70-52 112-114 110Z" fill="#FFFFFF" stroke="#088E3E"
+                stroke-width="14" paint-order="stroke" stroke-linejoin="round" />
+              <path d="M270 194c30-50 62-76 92-92" fill="none" stroke="#088E3E" stroke-width="11"
+                stroke-linecap="round" />
             </svg>
           </span>
           <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 truncate">Grocery List</span>
@@ -141,14 +247,23 @@
         <button id="nav-home-btn" type="button" onclick="navigateTo('home')"
           class="h-10 px-2.5 sm:px-3 rounded-xl bg-[#EAF8EF] text-[#088E3E] hover:bg-emerald-100/80 active:scale-95 font-extrabold text-sm flex items-center justify-center gap-1.5 transition"
           aria-label="Home">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
           <span class="hidden sm:inline">Home</span>
         </button>
 
         <button id="nav-cart-btn" type="button" onclick="navigateTo('cart')"
           class="h-10 px-3 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200/80 active:scale-95 font-extrabold text-sm flex items-center justify-center gap-1.5 transition"
           aria-label="Open Cart">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="21" r="1" />
+            <circle cx="19" cy="21" r="1" />
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+          </svg>
           <span class="hidden sm:inline">Cart</span>
           <span id="nav-cart-badge"
             class="min-w-[20px] h-5 px-1.5 rounded-full bg-slate-300 text-slate-800 text-[11px] font-extrabold flex items-center justify-center">
@@ -1287,18 +1402,17 @@
               <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Choose ${item.type === 'weight' ? 'Weight' : 'Volume'}</div>
               <div class="grid grid-cols-4 gap-2">
                 ${chips.map(c => {
-                  const active = item.packQty === c.qty && item.unit === c.unit;
-                  return `
+            const active = item.packQty === c.qty && item.unit === c.unit;
+            return `
                     <button type="button" onclick="setPackOption('${item.id}', ${c.qty}, '${c.unit}')"
-                      class="h-12 rounded-xl text-sm font-extrabold border-[1.5px] transition active:scale-95 ${
-                        active
-                          ? 'bg-[#EAF8EF] text-[#088E3E] border-[#088E3E] shadow-sm'
-                          : 'bg-white text-slate-800 border-slate-200 hover:border-slate-400'
-                      }">
+                      class="h-12 rounded-xl text-sm font-extrabold border-[1.5px] transition active:scale-95 ${active
+                ? 'bg-[#EAF8EF] text-[#088E3E] border-[#088E3E] shadow-sm'
+                : 'bg-white text-slate-800 border-slate-200 hover:border-slate-400'
+              }">
                       ${c.qty} ${c.unit}
                     </button>
                   `;
-                }).join('')}
+          }).join('')}
               </div>
             </div>
           `;
@@ -1308,19 +1422,18 @@
               <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Choose Pack Size</div>
               <div class="grid grid-cols-3 gap-2">
                 ${SIZE_CHIPS.map(s => {
-                  const active = (item.size || 'M') === s.code;
-                  return `
+            const active = (item.size || 'M') === s.code;
+            return `
                     <button type="button" onclick="setSize('${item.id}', '${s.code}')"
-                      class="h-14 rounded-xl border-[1.5px] flex flex-col items-center justify-center transition active:scale-95 ${
-                        active
-                          ? 'bg-[#EAF8EF] text-[#088E3E] border-[#088E3E] shadow-sm'
-                          : 'bg-white text-slate-800 border-slate-200 hover:border-slate-400'
-                      }">
+                      class="h-14 rounded-xl border-[1.5px] flex flex-col items-center justify-center transition active:scale-95 ${active
+                ? 'bg-[#EAF8EF] text-[#088E3E] border-[#088E3E] shadow-sm'
+                : 'bg-white text-slate-800 border-slate-200 hover:border-slate-400'
+              }">
                       <span class="text-sm font-extrabold">${s.label}</span>
                       <span class="text-[11px] font-bold opacity-75">Size ${s.short}</span>
                     </button>
                   `;
-                }).join('')}
+          }).join('')}
               </div>
             </div>
           `;
@@ -1422,7 +1535,7 @@
     });
 
     /* =========================================================================
-       7. PDF GENERATION, WHATSAPP & COPY TEXT (PLAIN TEXT, NO EMOJIS)
+       7. PDF GENERATION (2-COLUMN, NO TICK), WHATSAPP PDF SHARE & COPY TEXT
        ========================================================================= */
     function groupCartByCategory() {
       const map = new Map();
@@ -1445,6 +1558,35 @@
         return `${pdfSafe(formatQty(item))}\n(${pdfSafe(formatTotalMeasure(item))})`;
       }
       return pdfSafe(formatQty(item));
+    }
+
+    function buildFlatPreviewEntries() {
+      const entries = [];
+      if (state.previewGrouped) {
+        let num = 1;
+        groupCartByCategory().forEach(group => {
+          entries.push({ kind: 'group', label: group.label });
+          group.items.forEach(item => entries.push({ kind: 'item', num: num++, item }));
+        });
+      } else {
+        state.cart.forEach((item, idx) => entries.push({ kind: 'item', num: idx + 1, item }));
+      }
+      return entries;
+    }
+
+    function splitEntriesIntoChunks(entries, maxPerCol = 24) {
+      const chunks = [];
+      const maxChunk = maxPerCol * 2;
+      for (let i = 0; i < entries.length; i += maxChunk) {
+        const slice = entries.slice(i, i + maxChunk);
+        let half = Math.ceil(slice.length / 2);
+        // Avoid stranding a category header at the bottom of the left column
+        if (slice[half - 1] && slice[half - 1].kind === 'group' && half > 1) {
+          half -= 1;
+        }
+        chunks.push({ left: slice.slice(0, half), right: slice.slice(half) });
+      }
+      return chunks;
     }
 
     function buildPlainTextList() {
@@ -1495,144 +1637,232 @@
       }
     }
 
-    function sendOnWhatsApp() {
-      window.open(`https://wa.me/?text=${encodeURIComponent(buildPlainTextList())}`, '_blank');
-    }
-
-    function downloadA4PDF() {
-      if (state.cart.length === 0) { showToast('Your cart is empty.'); return; }
+    function buildGroceryPdfDoc() {
+      if (state.cart.length === 0) {
+        showToast('Your cart is empty.');
+        return null;
+      }
       if (!window.jspdf || !window.jspdf.jsPDF) {
         showToast('PDF tool not loaded. Check internet or use Copy Text.');
-        return;
+        return null;
       }
 
-      try {
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-        if (typeof doc.autoTable !== 'function') {
-          showToast('PDF table plugin not loaded. Try refreshing.');
-          return;
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      if (typeof doc.autoTable !== 'function') {
+        showToast('PDF table plugin not loaded. Try refreshing.');
+        return null;
+      }
+
+      const title = state.listTitle.trim() || getDefaultListTitle();
+      const todayStr = formatShortDate(Date.now());
+
+      // Header Banner (190mm wide, matching the 2-column table)
+      doc.setFillColor(8, 142, 62);
+      doc.rect(10, 10, 190, 13, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(16);
+      doc.setTextColor(255, 255, 255);
+      doc.text('GROCERY LIST', 14, 18.5);
+      doc.setFontSize(10.5);
+      doc.text(`Date: ${pdfSafe(todayStr)}`, 196, 18.5, { align: 'right' });
+
+      // Subtitle
+      doc.setTextColor(17, 24, 39);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12.5);
+      doc.text(pdfSafe(title), 10, 30);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10.5);
+      doc.setTextColor(75, 85, 99);
+      doc.text(`Total Items: ${state.cart.length}`, 200, 30, { align: 'right' });
+
+      const formatPdfName = (item) => {
+        const base = pdfSafe(item.name);
+        const note = pdfSafe(item.note);
+        return note ? `${base} [${note}]` : base;
+      };
+
+      const spacerCell = () => ({
+        content: '',
+        styles: { fillColor: [255, 255, 255], lineWidth: 0, lineColor: [255, 255, 255], cellPadding: 0 }
+      });
+
+      const entryToCells = (entry) => {
+        if (!entry) {
+          return [{
+            content: '',
+            colSpan: 3,
+            styles: { fillColor: [255, 255, 255], lineWidth: 0, lineColor: [255, 255, 255] }
+          }];
         }
+        if (entry.kind === 'group') {
+          return [{
+            content: pdfSafe(entry.label).toUpperCase(),
+            colSpan: 3,
+            styles: {
+              fillColor: [234, 248, 239],
+              textColor: [6, 114, 49],
+              fontStyle: 'bold',
+              fontSize: 8.5,
+              cellPadding: { top: 2, right: 2, bottom: 2, left: 2 }
+            }
+          }];
+        }
+        return [
+          { content: String(entry.num), styles: { halign: 'center', fontStyle: 'bold', textColor: [75, 85, 99] } },
+          { content: formatPdfName(entry.item), styles: { fontStyle: 'bold' } },
+          { content: formatPdfQty(entry.item), styles: { halign: 'right', fontStyle: 'bold' } }
+        ];
+      };
 
-        const title = state.listTitle.trim() || getDefaultListTitle();
-        const todayStr = formatShortDate(Date.now());
-
-        doc.setFillColor(8, 142, 62);
-        doc.rect(14, 12, 182, 14, 'F');
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(17);
-        doc.setTextColor(255, 255, 255);
-        doc.text('GROCERY LIST', 19, 21.5);
-
-        doc.setFontSize(11);
-        doc.text(`Date: ${pdfSafe(todayStr)}`, 191, 21.5, { align: 'right' });
-
-        doc.setTextColor(17, 24, 39);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(13.5);
-        doc.text(pdfSafe(title), 14, 33.5);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(11);
-        doc.setTextColor(75, 85, 99);
-        doc.text(`Total Items: ${state.cart.length}`, 196, 33.5, { align: 'right' });
-
-        const formatPdfName = (item) => {
-          const base = pdfSafe(item.name);
-          const note = pdfSafe(item.note);
-          return note ? `${base}  [${note}]` : base;
-        };
-
+      const chunks = splitEntriesIntoChunks(buildFlatPreviewEntries(), 24);
+      chunks.forEach((chunk, chunkIdx) => {
+        if (chunkIdx > 0) doc.addPage();
+        const hasRight = chunk.right.length > 0;
+        const rowCount = Math.max(chunk.left.length, chunk.right.length);
         const tableBody = [];
-        if (state.previewGrouped) {
-          let counter = 1;
-          groupCartByCategory().forEach(group => {
-            tableBody.push([{
-              content: pdfSafe(group.label).toUpperCase(),
-              colSpan: 4,
-              styles: {
-                fillColor: [234, 248, 239],
-                textColor: [6, 114, 49],
-                fontStyle: 'bold',
-                fontSize: 10.5,
-                cellPadding: 2.8
-              }
-            }]);
-            group.items.forEach(item => {
-              tableBody.push([String(counter++), formatPdfName(item), formatPdfQty(item), '[    ]']);
-            });
-          });
-        } else {
-          state.cart.forEach((item, idx) => {
-            tableBody.push([String(idx + 1), formatPdfName(item), formatPdfQty(item), '[    ]']);
-          });
+
+        for (let r = 0; r < rowCount; r++) {
+          tableBody.push([
+            ...entryToCells(chunk.left[r]),
+            spacerCell(),
+            ...entryToCells(chunk.right[r])
+          ]);
         }
+
+        const headRow = [
+          { content: '#', styles: { halign: 'center' } },
+          { content: 'Item Name & Pack' },
+          { content: 'Qty', styles: { halign: 'right' } },
+          spacerCell(),
+          ...(hasRight
+            ? [
+              { content: '#', styles: { halign: 'center' } },
+              { content: 'Item Name & Pack' },
+              { content: 'Qty', styles: { halign: 'right' } }
+            ]
+            : [{ content: '', colSpan: 3, styles: { fillColor: [255, 255, 255], lineWidth: 0, lineColor: [255, 255, 255] } }])
+        ];
 
         doc.autoTable({
-          startY: 38,
-          head: [['#', 'Item Name & Pack', 'Weight / Qty', 'Tick']],
+          startY: chunkIdx === 0 ? 34 : 12,
+          head: [headRow],
           body: tableBody,
           theme: 'grid',
           headStyles: {
             fillColor: [17, 24, 39],
             textColor: [255, 255, 255],
-            fontSize: 11.5,
+            fontSize: 9.5,
             fontStyle: 'bold',
-            cellPadding: 3.4
+            cellPadding: { top: 2.6, right: 2, bottom: 2.6, left: 2 }
           },
           bodyStyles: {
-            fontSize: 11,
+            fontSize: 9.2,
             textColor: [17, 24, 39],
-            cellPadding: 3.2,
+            cellPadding: { top: 2.1, right: 2, bottom: 2.1, left: 2 },
             lineColor: [156, 163, 175],
-            lineWidth: 0.3,
+            lineWidth: 0.25,
             valign: 'middle'
           },
           columnStyles: {
-            0: { cellWidth: 13, halign: 'center', fontStyle: 'bold' },
-            1: { cellWidth: 109, fontStyle: 'bold' },
-            2: { cellWidth: 38, halign: 'right', fontStyle: 'bold' },
-            3: { cellWidth: 22, halign: 'center' }
+            0: { cellWidth: 8, halign: 'center' },
+            1: { cellWidth: 59 },
+            2: { cellWidth: 25, halign: 'right' },
+            3: { cellWidth: 6, fillColor: [255, 255, 255], lineWidth: 0, lineColor: [255, 255, 255] },
+            4: { cellWidth: 8, halign: 'center' },
+            5: { cellWidth: 59 },
+            6: { cellWidth: 25, halign: 'right' }
           },
-          margin: { left: 14, right: 14, bottom: 14 }
+          margin: { left: 10, right: 10, top: 12, bottom: 12 }
         });
+      });
 
-        doc.save(`Grocery-List-${new Date().toISOString().slice(0, 10)}.pdf`);
+      const fileName = `Grocery-List-${new Date().toISOString().slice(0, 10)}.pdf`;
+      return { doc, fileName, title };
+    }
 
-        const now = Date.now();
-        let savedId = state.editingListId;
-        if (savedId) {
-          const idx = state.history.findIndex(l => l.id === savedId);
-          if (idx > -1) {
-            state.history[idx].title = title;
-            state.history[idx].items = JSON.parse(JSON.stringify(state.cart));
-            state.history[idx].updatedAt = now;
-          }
-        } else {
-          savedId = 'list_' + now;
-          state.history.unshift({
-            id: savedId,
-            title,
-            createdAt: now,
-            updatedAt: now,
-            items: JSON.parse(JSON.stringify(state.cart))
-          });
+    function saveAndResetCart(title) {
+      const now = Date.now();
+      let savedId = state.editingListId;
+      if (savedId) {
+        const idx = state.history.findIndex(l => l.id === savedId);
+        if (idx > -1) {
+          state.history[idx].title = title;
+          state.history[idx].items = JSON.parse(JSON.stringify(state.cart));
+          state.history[idx].updatedAt = now;
         }
+      } else {
+        savedId = 'list_' + now;
+        state.history.unshift({
+          id: savedId,
+          title,
+          createdAt: now,
+          updatedAt: now,
+          items: JSON.parse(JSON.stringify(state.cart))
+        });
+      }
 
-        saveHistory();
-        state.lastSavedListId = savedId;
-        state.cart = [];
-        state.editingListId = null;
-        state.listTitle = getDefaultListTitle();
-        safeRemove(STORAGE_KEYS.DRAFT);
+      saveHistory();
+      state.lastSavedListId = savedId;
+      state.cart = [];
+      state.editingListId = null;
+      state.listTitle = getDefaultListTitle();
+      safeRemove(STORAGE_KEYS.DRAFT);
+      navigateTo('confirmed');
+    }
 
-        navigateTo('confirmed');
+    function downloadA4PDF() {
+      try {
+        const built = buildGroceryPdfDoc();
+        if (!built) return;
+        built.doc.save(built.fileName);
+        saveAndResetCart(built.title);
       } catch (err) {
         console.error(err);
         showToast('Could not generate PDF. Please try again.');
       }
     }
 
+    let isSharingPdf = false;
+    async function sharePdfToWhatsApp() {
+      if (isSharingPdf) return;
+      isSharingPdf = true;
+      try {
+        const built = buildGroceryPdfDoc();
+        if (!built) return;
+
+        const pdfBlob = built.doc.output('blob');
+        const pdfFile = new File([pdfBlob], built.fileName, { type: 'application/pdf' });
+
+        let canShareFile = false;
+        try {
+          canShareFile = Boolean(navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] }));
+        } catch (e) {
+          canShareFile = false;
+        }
+
+        if (canShareFile) {
+          try {
+            await navigator.share({ title: built.title, files: [pdfFile] });
+            saveAndResetCart(built.title);
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return; // User closed share sheet; keep cart
+          }
+        }
+
+        // Fallback for desktop or browsers without PDF share support
+        built.doc.save(built.fileName);
+        saveAndResetCart(built.title);
+        showToast('PDF downloaded. Open WhatsApp and attach the file.');
+      } catch (err) {
+        console.error(err);
+        showToast('Could not share PDF. Please use Download A4 PDF.');
+      } finally {
+        isSharingPdf = false;
+      }
+    }
     /* =========================================================================
        8. SCREEN RENDERERS
        ========================================================================= */
@@ -1768,9 +1998,9 @@
             ` : `
               <div class="space-y-3">
                 ${state.history.map(list => {
-                  const previewNames = (list.items || []).slice(0, 3).map(i => i.name).join(', ');
-                  const extraCount = Math.max(0, (list.items || []).length - 3);
-                  return `
+        const previewNames = (list.items || []).slice(0, 3).map(i => i.name).join(', ');
+        const extraCount = Math.max(0, (list.items || []).length - 3);
+        return `
                     <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm space-y-3">
                       <div class="flex items-start justify-between gap-2">
                         <div class="flex items-start gap-3 min-w-0">
@@ -1828,7 +2058,7 @@
                       </div>
                     </div>
                   `;
-                }).join('')}
+      }).join('')}
               </div>
             `}
           </section>
@@ -1946,9 +2176,8 @@
 
           return `
             <div onclick="handleCardTap('${catItem.id}')"
-              class="cursor-pointer bg-white rounded-2xl p-3 border transition flex items-center gap-3 select-none ${
-                isSelected ? 'border-[#088E3E]/40 bg-[#F4FBF6]' : 'border-slate-200/80 hover:border-slate-300'
-              }">
+              class="cursor-pointer bg-white rounded-2xl p-3 border transition flex items-center gap-3 select-none ${isSelected ? 'border-[#088E3E]/40 bg-[#F4FBF6]' : 'border-slate-200/80 hover:border-slate-300'
+            }">
               <div class="relative w-14 h-14 rounded-2xl ${meta.bg} ${meta.fg} flex items-center justify-center shrink-0 overflow-hidden border border-slate-200/50">
                 ${icon(getProductIcon(catItem), 'w-6 h-6', 2)}
                 ${renderProductImgTag(catItem, 'p-1')}
@@ -1993,9 +2222,8 @@
 
         return `
           <div onclick="handleCardTap('${catItem.id}')"
-            class="cursor-pointer bg-white rounded-2xl p-2 sm:p-2.5 border transition flex flex-col select-none shadow-[0_1px_2px_rgba(15,23,42,0.03)] ${
-              isSelected ? 'border-[#088E3E]/45 ring-1 ring-[#088E3E]/15 bg-[#F4FBF6]' : 'border-slate-200/80 hover:border-slate-300'
-            }">
+            class="cursor-pointer bg-white rounded-2xl p-2 sm:p-2.5 border transition flex flex-col select-none shadow-[0_1px_2px_rgba(15,23,42,0.03)] ${isSelected ? 'border-[#088E3E]/45 ring-1 ring-[#088E3E]/15 bg-[#F4FBF6]' : 'border-slate-200/80 hover:border-slate-300'
+          }">
             <div class="relative h-[86px] sm:h-[100px] rounded-xl ${meta.bg} flex items-center justify-center mb-2 overflow-hidden border border-slate-200/40">
               <div class="w-12 h-12 rounded-2xl bg-white/75 ${meta.fg} flex items-center justify-center shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
                 ${icon(getProductIcon(catItem), 'w-6 h-6', 2)}
@@ -2114,22 +2342,19 @@
 
         return `
           <button type="button" onclick="selectCategory('${cat.id}')"
-            class="relative w-full px-1.5 py-2 flex flex-col items-center gap-1 transition focus:outline-none ${
-              active ? 'bg-[#F3F5F7]/70' : 'hover:bg-slate-50'
-            }">
+            class="relative w-full px-1.5 py-2 flex flex-col items-center gap-1 transition focus:outline-none ${active ? 'bg-[#F3F5F7]/70' : 'hover:bg-slate-50'
+          }">
             ${active ? `<span class="absolute right-0 top-2 bottom-2 w-[3.5px] rounded-l-full bg-[#088E3E]"></span>` : ''}
-            <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${cat.bg} ${cat.fg} flex items-center justify-center transition ${
-              active ? `ring-2 ${cat.ring} scale-105 shadow-sm` : ''
-            }">
+            <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${cat.bg} ${cat.fg} flex items-center justify-center transition ${active ? `ring-2 ${cat.ring} scale-105 shadow-sm` : ''
+          }">
               ${icon(cat.icon, 'w-5 h-5 sm:w-[22px] sm:h-[22px]', active ? 2.2 : 1.9)}
               <span id="rail-badge-${cat.id}"
                 class="${showBadge ? '' : 'hidden'} absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#088E3E] text-white text-[10px] font-extrabold flex items-center justify-center border-2 border-white">
                 ${count}
               </span>
             </div>
-            <span class="text-[10.5px] sm:text-[11.5px] leading-[1.15] text-center px-0.5 ${
-              active ? 'font-extrabold text-[#088E3E]' : 'font-semibold text-slate-600'
-            }">
+            <span class="text-[10.5px] sm:text-[11.5px] leading-[1.15] text-center px-0.5 ${active ? 'font-extrabold text-[#088E3E]' : 'font-semibold text-slate-600'
+          }">
               ${escapeHtml(cat.short)}
             </span>
           </button>
@@ -2286,10 +2511,10 @@
 
               <div class="divide-y divide-slate-100">
                 ${state.cart.map((item, idx) => {
-                  const meta = getCategoryMeta(item.category);
-                  const hasPicker = ['weight', 'liquid', 'size'].includes(item.type);
-                  const showTotal = isMeasuredType(item.type) && item.qty > 1;
-                  return `
+        const meta = getCategoryMeta(item.category);
+        const hasPicker = ['weight', 'liquid', 'size'].includes(item.type);
+        const showTotal = isMeasuredType(item.type) && item.qty > 1;
+        return `
                     <div class="px-3.5 sm:px-4 py-3 flex items-center gap-3">
                       <div class="relative w-11 h-11 rounded-xl ${meta.bg} ${meta.fg} flex items-center justify-center shrink-0 overflow-hidden border border-slate-200/50">
                         ${icon(getProductIcon(item), 'w-5 h-5', 2)}
@@ -2340,7 +2565,7 @@
                       </div>
                     </div>
                   `;
-                }).join('')}
+      }).join('')}
               </div>
             </div>
 
@@ -2368,112 +2593,108 @@
     function renderPreviewScreen() {
       const title = state.listTitle.trim() || getDefaultListTitle();
       const todayStr = formatShortDate(Date.now());
+      const chunks = splitEntriesIntoChunks(buildFlatPreviewEntries(), 24);
 
       const renderNameCell = (item) => `
-        <div class="font-bold text-slate-900 leading-snug text-sm sm:text-[15px]">${escapeHtml(item.name)}</div>
-        ${item.note ? `<div class="text-[11px] font-semibold text-slate-500 mt-0.5">${escapeHtml(item.note)}</div>` : ''}
+        <div class="font-bold text-slate-900 leading-snug text-xs sm:text-[13px]">${escapeHtml(item.name)}</div>
+        ${item.note ? `<div class="text-[10px] font-semibold text-slate-500 mt-0.5">${escapeHtml(item.note)}</div>` : ''}
       `;
 
       const renderQtyCell = (item) => {
         const showTotal = isMeasuredType(item.type) && item.qty > 1;
         return `
-          <div class="text-sm font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(formatQty(item))}</div>
-          ${showTotal ? `<div class="text-[10.5px] font-bold text-slate-500 whitespace-nowrap">Total: ${escapeHtml(formatTotalMeasure(item))}</div>` : ''}
+          <div class="text-xs font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(formatQty(item))}</div>
+          ${showTotal ? `<div class="text-[9.5px] font-bold text-slate-500 whitespace-nowrap">${escapeHtml(formatTotalMeasure(item))}</div>` : ''}
         `;
       };
 
-      let tableRowsHTML = '';
-      if (state.previewGrouped) {
-        let num = 1;
-        groupCartByCategory().forEach(group => {
-          tableRowsHTML += `
-            <tr class="bg-[#EAF8EF]">
-              <td colspan="4" class="px-3 py-1.5 font-extrabold text-[11px] uppercase tracking-wider text-[#067231] border border-slate-300">
-                ${escapeHtml(group.label)}
-              </td>
-            </tr>
-          `;
-          group.items.forEach(item => {
-            tableRowsHTML += `
-              <tr class="bg-white">
-                <td class="p-2 border border-slate-300 text-center text-xs font-bold text-slate-500">${num++}</td>
-                <td class="p-2 border border-slate-300">${renderNameCell(item)}</td>
-                <td class="p-2 border border-slate-300 text-right">${renderQtyCell(item)}</td>
-                <td class="p-2 border border-slate-300 text-center">
-                  <span class="inline-block w-4 h-4 border-[1.8px] border-slate-700 rounded-[3px] align-middle"></span>
-                </td>
+      const renderColTable = (colEntries) => {
+        if (!colEntries || colEntries.length === 0) return '<div></div>';
+        return `
+          <table class="w-full border-collapse text-left self-start">
+            <thead>
+              <tr class="bg-slate-900 text-white text-[11px] font-extrabold">
+                <th class="p-1.5 border border-slate-900 w-7 text-center">#</th>
+                <th class="p-1.5 border border-slate-900">Item</th>
+                <th class="p-1.5 border border-slate-900 text-right w-20">Qty</th>
               </tr>
-            `;
-          });
-        });
-      } else {
-        tableRowsHTML = state.cart.map((item, idx) => `
-          <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}">
-            <td class="p-2 border border-slate-300 text-center text-xs font-bold text-slate-500">${idx + 1}</td>
-            <td class="p-2 border border-slate-300">${renderNameCell(item)}</td>
-            <td class="p-2 border border-slate-300 text-right">${renderQtyCell(item)}</td>
-            <td class="p-2 border border-slate-300 text-center">
-              <span class="inline-block w-4 h-4 border-[1.8px] border-slate-700 rounded-[3px] align-middle"></span>
-            </td>
-          </tr>
-        `).join('');
-      }
+            </thead>
+            <tbody>
+              ${colEntries.map((entry, idx) => {
+          if (entry.kind === 'group') {
+            return `
+                    <tr class="bg-[#EAF8EF]">
+                      <td colspan="3" class="px-2 py-1 font-extrabold text-[10px] uppercase tracking-wider text-[#067231] border border-slate-300">
+                        ${escapeHtml(entry.label)}
+                      </td>
+                    </tr>
+                  `;
+          }
+          return `
+                  <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}">
+                    <td class="p-1.5 border border-slate-300 text-center text-[11px] font-bold text-slate-500">${entry.num}</td>
+                    <td class="p-1.5 border border-slate-300">${renderNameCell(entry.item)}</td>
+                    <td class="p-1.5 border border-slate-300 text-right">${renderQtyCell(entry.item)}</td>
+                  </tr>
+                `;
+        }).join('')}
+            </tbody>
+          </table>
+        `;
+      };
+
+      const pagesHTML = chunks.map((chunk, idx) => `
+        ${idx > 0 ? `<div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 text-center py-2">Page ${idx + 1}</div>` : ''}
+        <div class="grid grid-cols-2 gap-3 items-start">
+          ${renderColTable(chunk.left)}
+          ${renderColTable(chunk.right)}
+        </div>
+      `).join('');
 
       return `
-        <div class="w-full max-w-2xl mx-auto px-3.5 sm:px-6 pt-4 pb-14 space-y-4">
+        <div class="w-full max-w-3xl mx-auto px-3.5 sm:px-6 pt-4 pb-14 space-y-4">
           <div class="bg-slate-200/80 p-1 rounded-2xl grid grid-cols-2 gap-1">
             <button type="button" onclick="state.previewGrouped = false; render();"
-              class="h-10 rounded-xl text-xs sm:text-sm font-extrabold transition ${
-                !state.previewGrouped ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-              }">
+              class="h-10 rounded-xl text-xs sm:text-sm font-extrabold transition ${!state.previewGrouped ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+        }">
               Simple Numbered
             </button>
             <button type="button" onclick="state.previewGrouped = true; render();"
-              class="h-10 rounded-xl text-xs sm:text-sm font-extrabold transition ${
-                state.previewGrouped ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-              }">
+              class="h-10 rounded-xl text-xs sm:text-sm font-extrabold transition ${state.previewGrouped ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+        }">
               Grouped by Category
             </button>
           </div>
 
           <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 a4-paper overflow-x-auto">
-            <div class="bg-[#088E3E] text-white rounded-xl px-4 py-3 flex items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-2">
-                ${renderBrandMark('w-7 h-7 rounded-lg ring-1 ring-white/40')}
-                <span class="text-base sm:text-lg font-extrabold tracking-wide">GROCERY LIST</span>
+            <div class="min-w-[480px]">
+              <div class="bg-[#088E3E] text-white rounded-xl px-4 py-3 flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  ${renderBrandMark('w-7 h-7 rounded-lg ring-1 ring-white/40')}
+                  <span class="text-base sm:text-lg font-extrabold tracking-wide">GROCERY LIST</span>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-emerald-50">${todayStr}</span>
               </div>
-              <span class="text-xs sm:text-sm font-bold text-emerald-50">${todayStr}</span>
+              <div class="flex items-baseline justify-between gap-2 mb-3 px-0.5">
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(title)}</h2>
+                <span class="text-xs sm:text-sm font-bold text-slate-500 shrink-0">${state.cart.length} items</span>
+              </div>
+              ${pagesHTML}
             </div>
-            <div class="flex items-baseline justify-between gap-2 mb-3 px-0.5">
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(title)}</h2>
-              <span class="text-xs sm:text-sm font-bold text-slate-500 shrink-0">${state.cart.length} items</span>
-            </div>
-
-            <table class="w-full border-collapse text-left">
-              <thead>
-                <tr class="bg-slate-900 text-white text-xs font-extrabold">
-                  <th class="p-2 border border-slate-900 w-9 text-center">#</th>
-                  <th class="p-2 border border-slate-900">Item Name &amp; Pack</th>
-                  <th class="p-2 border border-slate-900 text-right w-28">Weight / Qty</th>
-                  <th class="p-2 border border-slate-900 text-center w-12">Tick</th>
-                </tr>
-              </thead>
-              <tbody>${tableRowsHTML}</tbody>
-            </table>
           </div>
 
           <div class="space-y-2.5 pt-1">
-            <button type="button" onclick="downloadA4PDF()"
+            <button type="button" onclick="sharePdfToWhatsApp()"
               class="w-full h-14 bg-[#088E3E] hover:bg-[#067231] active:scale-[0.99] text-white text-base sm:text-lg font-extrabold rounded-2xl shadow-md flex items-center justify-center gap-2 transition">
-              ${icon('download', 'w-5 h-5', 2.4)}
-              <span>Download A4 PDF</span>
+              ${icon('message', 'w-5 h-5', 2.4)}
+              <span>Send PDF to WhatsApp</span>
             </button>
 
             <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" onclick="sendOnWhatsApp()"
+              <button type="button" onclick="downloadA4PDF()"
                 class="h-12 bg-white hover:bg-[#EAF8EF] text-[#088E3E] border-[1.5px] border-[#088E3E] text-sm sm:text-base font-extrabold rounded-2xl flex items-center justify-center gap-2 transition">
-                ${icon('message', 'w-4 h-4', 2.3)}
-                <span>WhatsApp</span>
+                ${icon('download', 'w-4 h-4', 2.3)}
+                <span>Download A4 PDF</span>
               </button>
               <button type="button" onclick="copyListText()"
                 class="h-12 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-sm sm:text-base font-extrabold rounded-2xl flex items-center justify-center gap-2 transition">
@@ -2481,6 +2702,10 @@
                 <span>Copy Text</span>
               </button>
             </div>
+
+            <p class="text-center text-xs font-semibold text-slate-500 pt-0.5">
+              On phone, Send PDF opens your share menu to pick a WhatsApp chat. On laptop, it downloads the PDF to attach.
+            </p>
           </div>
         </div>
       `;
@@ -2602,4 +2827,5 @@
     });
   </script>
 </body>
+
 </html>

@@ -1576,16 +1576,28 @@
 
     function splitEntriesIntoChunks(entries, maxPerCol = 24) {
       const chunks = [];
-      const maxChunk = maxPerCol * 2;
-      for (let i = 0; i < entries.length; i += maxChunk) {
-        const slice = entries.slice(i, i + maxChunk);
-        let half = Math.ceil(slice.length / 2);
-        // Avoid stranding a category header at the bottom of the left column
-        if (slice[half - 1] && slice[half - 1].kind === 'group' && half > 1) {
-          half -= 1;
+      let i = 0;
+
+      while (i < entries.length) {
+        let leftEnd = Math.min(i + maxPerCol, entries.length);
+        // Avoid leaving a category header stranded alone at the bottom of the left column
+        if (leftEnd < entries.length && entries[leftEnd - 1].kind === 'group' && leftEnd > i + 1) {
+          leftEnd -= 1;
         }
-        chunks.push({ left: slice.slice(0, half), right: slice.slice(half) });
+        const left = entries.slice(i, leftEnd);
+        i = leftEnd;
+
+        let rightEnd = Math.min(i + maxPerCol, entries.length);
+        // Avoid leaving a category header stranded alone at the bottom of the right column
+        if (rightEnd < entries.length && entries[rightEnd - 1].kind === 'group' && rightEnd > i + 1) {
+          rightEnd -= 1;
+        }
+        const right = entries.slice(i, rightEnd);
+        i = rightEnd;
+
+        chunks.push({ left, right });
       }
+
       return chunks;
     }
 
@@ -2643,11 +2655,13 @@
         `;
       };
 
+      const hasTwoCols = chunks.some(c => c.right.length > 0);
+
       const pagesHTML = chunks.map((chunk, idx) => `
         ${idx > 0 ? `<div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 text-center py-2">Page ${idx + 1}</div>` : ''}
-        <div class="grid grid-cols-2 gap-3 items-start">
+        <div class="grid ${hasTwoCols ? 'grid-cols-2 gap-3' : 'grid-cols-1'} items-start">
           ${renderColTable(chunk.left)}
-          ${renderColTable(chunk.right)}
+          ${hasTwoCols ? renderColTable(chunk.right) : ''}
         </div>
       `).join('');
 
@@ -2667,7 +2681,7 @@
           </div>
 
           <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 a4-paper overflow-x-auto">
-            <div class="min-w-[480px]">
+            <div class="${hasTwoCols ? 'min-w-[480px]' : ''}">
               <div class="bg-[#088E3E] text-white rounded-xl px-4 py-3 flex items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2">
                   ${renderBrandMark('w-7 h-7 rounded-lg ring-1 ring-white/40')}
